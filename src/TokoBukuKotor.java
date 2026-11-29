@@ -1,14 +1,5 @@
-class EmailSender {
-    void kirim(String alamat, String isi) {
-        System.out.println("[EMAIL " + alamat + "] " + isi);
-    }
-}
-
-class FileRiwayat {
-    void simpan(String baris) {
-        System.out.println("[FILE riwayat.txt] " + baris);
-    }
-}
+// Langkah DIP: EmailSender dan FileRiwayat lama sudah diganti interface Notifikasi dan Riwayat.
+// main adalah satu-satunya tempat menyusun object.
 
 public class TokoBukuKotor {
     public static void main(String[] args) {
@@ -26,7 +17,11 @@ public class TokoBukuKotor {
         keranjang.tambah(oop);
         keranjang.tambah(kisah);
 
-        ProsesCheckout proses = new ProsesCheckout();
+        StrukPrinter printer = new StrukPrinter();
+        Riwayat riwayat = new FileRiwayat();
+        Notifikasi notifikasi = new EmailNotifikasi();
+        ProsesCheckout proses = new ProsesCheckout(printer, riwayat, notifikasi);
+
         proses.checkout("Sari", "sari@mail.com", keranjang, new EWallet(), dikirim, diunduh);
     }
 }
