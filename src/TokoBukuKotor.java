@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-// Langkah LSP: class Buku lama sudah diganti hierarki Buku/BukuCetak/BukuDigital/BukuAudio.
+// Langkah OCP: if-chain metode bayar (String) diganti interface MetodeBayar.
 // Sisanya masih dibersihkan di langkah berikutnya.
 
 class EmailSender {
@@ -24,29 +24,7 @@ class Toko {
         keranjang.add(buku);
     }
 
-    String namaMetode(String metode) {
-        if (metode.equals("TUNAI")) {
-            return "Tunai";
-        } else if (metode.equals("TRANSFER")) {
-            return "Transfer (+Rp2.500)";
-        } else if (metode.equals("EWALLET")) {
-            return "E-Wallet (diskon 2%)";
-        }
-        return "?";
-    }
-
-    int totalBayar(String metode, int totalBelanja) {
-        if (metode.equals("TUNAI")) {
-            return totalBelanja;
-        } else if (metode.equals("TRANSFER")) {
-            return totalBelanja + 2500;
-        } else if (metode.equals("EWALLET")) {
-            return totalBelanja * 98 / 100;
-        }
-        return totalBelanja;
-    }
-
-    void checkout(String pelanggan, String alamatEmail, String metode,
+    void checkout(String pelanggan, String alamatEmail, MetodeBayar metode,
                   BisaDikirim[] dikirim, BisaDiunduh[] diunduh) {
         System.out.println("================ STRUK =================");
         System.out.println("Pelanggan : " + pelanggan);
@@ -58,10 +36,10 @@ class Toko {
             System.out.println("  Harga akhir : " + Buku.formatRupiah(b.hitungHargaAkhir()));
             total += b.hitungHargaAkhir();
         }
-        int bayar = totalBayar(metode, total);
+        int bayar = metode.totalBayar(total);
         System.out.println("-----------------------------------------");
         System.out.println("Total belanja : " + Buku.formatRupiah(total));
-        System.out.println("Metode bayar  : " + namaMetode(metode));
+        System.out.println("Metode bayar  : " + metode.nama());
         System.out.println("Total bayar   : " + Buku.formatRupiah(bayar));
 
         int totalBerat = 0;
@@ -96,6 +74,6 @@ public class TokoBukuKotor {
         toko.tambah(algoritma);
         toko.tambah(oop);
         toko.tambah(kisah);
-        toko.checkout("Sari", "sari@mail.com", "EWALLET", dikirim, diunduh);
+        toko.checkout("Sari", "sari@mail.com", new EWallet(), dikirim, diunduh);
     }
 }
